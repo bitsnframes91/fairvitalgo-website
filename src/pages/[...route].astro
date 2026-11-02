@@ -1,0 +1,127 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Home from '../components/Home.astro';
+import Contact from '../components/Contact.astro';
+import { locales, pages, copy, href, type Locale, type Page } from '../i18n';
+import { answers } from '../content/support';
+import { legalSections, type LegalPage } from '../content/legal';
+export function getStaticPaths() {
+  return locales.flatMap((locale) =>
+    pages.map((page) => ({
+      params: {
+        route: [locale === 'de' ? '' : locale, page].filter(Boolean).join('/') || undefined,
+      },
+      props: { locale, page },
+    })),
+  );
+}
+interface Props {
+  locale: Locale;
+  page: Page;
+}
+const { locale, page } = Astro.props;
+const t = copy[locale];
+const items = answers(locale);
+---
+
+<BaseLayout locale={locale} page={page}>
+  {page === '' ? (
+    <Home locale={locale} />
+  ) : page === 'support' ? (
+    <>
+      <section class="page-hero container">
+        <p class="eyebrow">FairVital Go · {t.pageNames[1]}</p>
+        <h1>{t.supportTitle}</h1>
+        <p>{t.supportIntro}</p>
+        <div class="search-box">
+          <label for="support-search">{t.search}</label>
+          <div>
+            <input
+              id="support-search"
+              type="search"
+              placeholder={t.searchPlaceholder}
+              autocomplete="off"
+              aria-controls="support-results"
+            />
+            <button type="button" data-clear-search>
+              {t.clear}
+            </button>
+          </div>
+          <p
+            class="search-status"
+            aria-live="polite"
+            data-search-status
+            data-result-label={t.result}
+          ></p>
+        </div>
+      </section>
+      <section class="container support-results" id="support-results" aria-label={t.pageNames[1]}>
+        {[...new Set(items.map((a) => a.category))].map((category) => (
+          <section class="support-category">
+            <h2>{category}</h2>
+            {items
+              .filter((item) => item.category === category)
+              .map((item) => (
+                <details data-answer>
+                  <summary>
+                    {item.question}
+                    <span aria-hidden="true">+</span>
+                  </summary>
+                  <p>{item.answer}</p>
+                </details>
+              ))}
+          </section>
+        ))}
+        <p data-search-empty hidden class="empty-state">
+          {t.empty}
+        </p>
+      </section>
+      <div class="container support-bottom">
+        <div class="help-links">
+          <a href={href(locale, 'account-deletion')}>{t.pageNames[5]} →</a>
+          <a href={href(locale, 'privacy')}>{t.pageNames[2]} →</a>
+        </div>
+        <Contact locale={locale} />
+      </div>
+    </>
+  ) : (
+    <article class="container legal-page">
+      <header>
+        <p class="eyebrow">FairVital Go · {t.footerLegal}</p>
+        <h1>{t.pageNames[pages.indexOf(page)]}</h1>
+        <p class="small-note">{t.updated}</p>
+      </header>
+      <aside class="draft-notice">
+        <strong>{t.draft}</strong>
+        <p>{t.draftText}</p>
+      </aside>
+      {page === 'account-deletion' ? (
+        <>
+          <p class="lead">{t.deletionIntro}</p>
+          {t.deletionSections.map(([title, text]) => (
+            <section>
+              <h2>{title}</h2>
+              <p>{text}</p>
+            </section>
+          ))}
+          <p class="draft-notice">{t.deletionPending}</p>
+          <Contact locale={locale} deletion />
+        </>
+      ) : (
+        <>
+          {legalSections(locale, page as LegalPage).map(([title, text]) => (
+            <section>
+              <h2>{title}</h2>
+              <p>{text}</p>
+            </section>
+          ))}
+          <Contact locale={locale} />
+        </>
+      )}
+      <div class="help-links">
+        <a href={href(locale, 'support')}>{t.pageNames[1]} →</a>
+        <a href={href(locale, 'account-deletion')}>{t.pageNames[5]} →</a>
+      </div>
+    </article>
+  )}
+</BaseLayout>

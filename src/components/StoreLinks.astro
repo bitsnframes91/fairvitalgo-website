@@ -1,0 +1,39 @@
+---
+import { Smartphone, ArrowUpRight } from '@lucide/astro';
+import { siteConfig } from '../config/site';
+import { copy, type Locale } from '../i18n';
+interface Props {
+  locale: Locale;
+  web?: boolean;
+}
+const { locale, web = false } = Astro.props;
+const t = copy[locale];
+---
+
+<div class="store-group">
+  {web && (
+    <a class="button primary" href={siteConfig.appUrl}>
+      {t.openApp}
+      <ArrowUpRight size={18} />
+    </a>
+  )}
+  <div class="stores">
+    {[siteConfig.appStoreUrl, siteConfig.googlePlayUrl].map((url, i) =>
+      url ? (
+        <a class="store" href={url}>
+          <Smartphone size={21} />
+          <span>{t.stores[i]}</span>
+          <ArrowUpRight size={16} />
+        </a>
+      ) : (
+        <span class="store unavailable" aria-disabled="true">
+          <Smartphone size={21} />
+          <span>
+            <strong>{t.stores[i]}</strong>
+            <small>{t.unavailable}</small>
+          </span>
+        </span>
+      ),
+    )}
+  </div>
+</div>

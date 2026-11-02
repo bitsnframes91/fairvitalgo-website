@@ -1,0 +1,33 @@
+---
+import { Mail, ArrowUpRight } from '@lucide/astro';
+import { siteConfig } from '../config/site';
+import { copy, type Locale } from '../i18n';
+interface Props {
+  locale: Locale;
+  deletion?: boolean;
+}
+const { locale, deletion = false } = Astro.props;
+const t = copy[locale];
+---
+
+<section class="contact-card" id="contact">
+  <div class="icon">
+    <Mail size={25} />
+  </div>
+  <div>
+    <h2>{t.contactTitle}</h2>
+    <p>{t.contactText}</p>
+    {siteConfig.supportEmail ? (
+      <a
+        class="text-link"
+        href={`mailto:${siteConfig.supportEmail}${deletion ? `?subject=${encodeURIComponent(t.deletionSubject)}` : ''}`}
+      >
+        {siteConfig.supportEmail}
+        <ArrowUpRight size={17} />
+        <span class="sr-only">{t.contactAction}</span>
+      </a>
+    ) : (
+      <p>{t.contactMissing}</p>
+    )}
+  </div>
+</section>

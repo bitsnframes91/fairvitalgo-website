@@ -1,0 +1,69 @@
+---
+import { Menu, ArrowUpRight } from '@lucide/astro';
+import { copy, href, locales, type Locale, type Page } from '../i18n';
+interface Props {
+  locale: Locale;
+  page: Page;
+}
+const { locale, page } = Astro.props;
+const t = copy[locale];
+const links = [
+  href(locale) + '#features',
+  href(locale) + '#how-it-works',
+  href(locale, 'privacy'),
+  href(locale, 'support'),
+  href(locale) + '#faq',
+];
+---
+
+<a class="skip-link" href="#main">
+  {t.skip}
+</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a href={href(locale)} class="brand" aria-label={`FairVital Go · ${t.pageNames[0]}`}>
+      <img
+        src="/images/logo.webp"
+        width="1130"
+        height="354"
+        alt="FairVital Go"
+        fetchpriority="high"
+      />
+    </a>
+    <button
+      class="menu-toggle"
+      aria-label={t.menu}
+      aria-controls="main-navigation"
+      aria-expanded="false"
+      data-menu
+      data-open-label={t.menu}
+      data-close-label={t.close}
+    >
+      <Menu size={23} />
+    </button>
+    <nav id="main-navigation" aria-label={t.menu}>
+      <div class="nav-links">
+        {t.nav.map((name, i) => (
+          <a href={links[i]}>{name}</a>
+        ))}
+      </div>
+      <div class="language-switcher" role="group" aria-label={t.language}>
+        {locales.map((lang) => (
+          <a
+            href={href(lang, page)}
+            lang={lang}
+            hreflang={lang}
+            aria-current={lang === locale ? 'true' : undefined}
+            aria-label={`${lang.toUpperCase()} · ${{ de: 'Deutsch', en: 'English', es: 'Español' }[lang]}`}
+          >
+            {lang.toUpperCase()}
+          </a>
+        ))}
+      </div>
+      <a class="button primary header-cta" href={href(locale) + '#download'}>
+        {t.download}
+        <ArrowUpRight size={16} />
+      </a>
+    </nav>
+  </div>
+</header>

@@ -1,0 +1,70 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/global.css';
+import regularFont from '@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-400-normal.woff2?url';
+import headingFont from '@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-700-normal.woff2?url';
+import { siteConfig } from '../config/site';
+import { copy, href, locales, pages, type Locale, type Page } from '../i18n';
+interface Props {
+  locale: Locale;
+  page: Page;
+  notFound?: boolean;
+}
+const { locale, page, notFound = false } = Astro.props;
+const t = copy[locale];
+const index = pages.indexOf(page);
+const title = notFound
+  ? `404 · FairVital Go`
+  : `${t.pageNames[index]} · FairVital Go · ${{ de: 'Deutsch', en: 'English', es: 'Español' }[locale]}`;
+const description = notFound ? t.notFound : t.descriptions[index];
+const canonical = `${siteConfig.domain}${notFound ? '/404.html' : href(locale, page)}`;
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#9dce4c" />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="preload" href={regularFont} as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href={headingFont} as="font" type="font/woff2" crossorigin="anonymous" />
+    {(notFound || ['privacy', 'terms', 'impressum', 'account-deletion'].includes(page)) && (
+      <meta name="robots" content="noindex, follow" />
+    )}
+    {!notFound && (
+      <>
+        {locales.map((lang) => (
+          <link rel="alternate" hreflang={lang} href={siteConfig.domain + href(lang, page)} />
+        ))}
+        <link rel="alternate" hreflang="x-default" href={siteConfig.domain + href('de', page)} />
+      </>
+    )}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="FairVital Go" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={{ de: 'de_DE', en: 'en_GB', es: 'es_ES' }[locale]} />
+    <meta property="og:image" content={`${siteConfig.domain}/images/social-preview.png`} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="FairVital Go · Vitali" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={`${siteConfig.domain}/images/social-preview.png`} />
+  </head>
+  <body>
+    <Header locale={locale} page={page} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer locale={locale} page={page} />
+    <script src="../scripts/interactions.ts"></script>
+  </body>
+</html>
