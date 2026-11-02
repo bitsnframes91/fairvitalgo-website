@@ -330,6 +330,10 @@ a:hover {
   background: white;
   color: #38483c;
 }
+.store-icon {
+  flex-shrink: 0;
+  object-fit: contain;
+}
 .store strong {
   display: block;
   font-weight: 600;
@@ -1230,7 +1234,8 @@ details p {
   .hero .stores {
     gap: 8px;
   }
-  .hero .store svg {
+  .hero .store svg,
+  .hero .store-icon {
     width: 16px;
   }
   .integration-cards {

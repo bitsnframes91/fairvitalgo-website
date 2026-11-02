@@ -1,5 +1,5 @@
 ---
-import { Smartphone, ArrowUpRight } from '@lucide/astro';
+import { ArrowUpRight } from '@lucide/astro';
 import { siteConfig } from '../config/site';
 import { copy, type Locale } from '../i18n';
 interface Props {
@@ -8,6 +8,7 @@ interface Props {
 }
 const { locale, web = false } = Astro.props;
 const t = copy[locale];
+const storeIcons = ['/images/stores/app-store.svg', '/images/stores/google-play.svg'];
 ---
 
 <div class="store-group">
@@ -21,13 +22,32 @@ const t = copy[locale];
     {[siteConfig.appStoreUrl, siteConfig.googlePlayUrl].map((url, i) =>
       url ? (
         <a class="store" href={url}>
-          <Smartphone size={21} />
+          <img
+            class="store-icon"
+            src={storeIcons[i]}
+            width="21"
+            height="21"
+            alt=""
+            aria-hidden="true"
+          />
           <span>{t.stores[i]}</span>
           <ArrowUpRight size={16} />
         </a>
       ) : (
-        <span class="store unavailable" aria-disabled="true">
-          <Smartphone size={21} />
+        <span
+          class="store unavailable"
+          role="group"
+          aria-disabled="true"
+          aria-label={`${t.stores[i]} · ${t.unavailable}`}
+        >
+          <img
+            class="store-icon"
+            src={storeIcons[i]}
+            width="21"
+            height="21"
+            alt=""
+            aria-hidden="true"
+          />
           <span>
             <strong>{t.stores[i]}</strong>
             <small>{t.unavailable}</small>
