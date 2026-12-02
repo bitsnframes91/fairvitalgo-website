@@ -37,15 +37,15 @@ const entries: [number, [string, string], [string, string], [string, string]][] 
   [
     0,
     [
-      'Wo kann ich FairVital Go nutzen?',
+      'Wo kann ich FairvitalGo nutzen?',
       'Die Web-App ist unter fairvitalgo.lovable.app erreichbar. Öffentliche App-Store- und Google-Play-Links sind noch nicht bestätigt. Lade keine Apps aus unbekannten Quellen herunter.',
     ],
     [
-      'Where can I use FairVital Go?',
+      'Where can I use FairvitalGo?',
       'The web app is available at fairvitalgo.lovable.app. Public App Store and Google Play links have not been confirmed. Avoid downloads from unknown sources.',
     ],
     [
-      '¿Dónde puedo usar FairVital Go?',
+      '¿Dónde puedo usar FairvitalGo?',
       'La app web está disponible en fairvitalgo.lovable.app. Aún no se han confirmado enlaces públicos a App Store o Google Play. Evita descargas de fuentes desconocidas.',
     ],
   ],

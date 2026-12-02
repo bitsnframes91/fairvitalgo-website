@@ -15,8 +15,8 @@ const { locale, page, notFound = false } = Astro.props;
 const t = copy[locale];
 const index = pages.indexOf(page);
 const title = notFound
-  ? `404 · FairVital Go`
-  : `${t.pageNames[index]} · FairVital Go · ${{ de: 'Deutsch', en: 'English', es: 'Español' }[locale]}`;
+  ? `404 · FairvitalGo`
+  : `${t.pageNames[index]} · FairvitalGo · ${{ de: 'Deutsch', en: 'English', es: 'Español' }[locale]}`;
 const description = notFound ? t.notFound : t.descriptions[index];
 const canonical = `${siteConfig.domain}${notFound ? '/404.html' : href(locale, page)}`;
 ---
@@ -45,7 +45,7 @@ const canonical = `${siteConfig.domain}${notFound ? '/404.html' : href(locale, p
       </>
     )}
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="FairVital Go" />
+    <meta property="og:site_name" content="FairvitalGo" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
@@ -53,7 +53,7 @@ const canonical = `${siteConfig.domain}${notFound ? '/404.html' : href(locale, p
     <meta property="og:image" content={`${siteConfig.domain}/images/social-preview.png`} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="FairVital Go · Vitali" />
+    <meta property="og:image:alt" content="FairvitalGo · Vitali" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />

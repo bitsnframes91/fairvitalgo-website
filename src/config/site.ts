@@ -15,7 +15,7 @@ interface SiteConfig {
   approvals: { legal: boolean; externalDeletion: boolean; production: boolean };
 }
 export const siteConfig: SiteConfig = {
-  name: 'FairVital Go',
+  name: 'FairvitalGo',
   domain: 'https://fairvitalgo.de',
   appUrl: null,
   appStoreUrl: 'https://apps.apple.com/ye/app/fairvitalgo/id6822432596',

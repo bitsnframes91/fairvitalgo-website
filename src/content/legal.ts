@@ -149,7 +149,7 @@ const terms: Record<Locale, Section[]> = {
     ],
     [
       'Zweck und Grenzen',
-      'FairVital Go unterstützt die Organisation persönlicher Ernährungs- und Gesundheitsinformationen. Inhalte und KI-Ausgaben sind keine Diagnose oder Behandlung und ersetzen keine Beratung durch Fachpersonal. Bei medizinischen Fragen wende dich an qualifiziertes Personal; in Notfällen an den örtlichen Notruf.',
+      'FairvitalGo unterstützt die Organisation persönlicher Ernährungs- und Gesundheitsinformationen. Inhalte und KI-Ausgaben sind keine Diagnose oder Behandlung und ersetzen keine Beratung durch Fachpersonal. Bei medizinischen Fragen wende dich an qualifiziertes Personal; in Notfällen an den örtlichen Notruf.',
     ],
     [
       'Konto und verantwortliche Nutzung',
@@ -175,7 +175,7 @@ const terms: Record<Locale, Section[]> = {
     ],
     [
       'Purpose and limits',
-      'FairVital Go helps organise personal nutrition and health information. Content and AI output are not diagnosis or treatment and do not replace professional care. Consult qualified professionals for medical questions and local emergency services in emergencies.',
+      'FairvitalGo helps organise personal nutrition and health information. Content and AI output are not diagnosis or treatment and do not replace professional care. Consult qualified professionals for medical questions and local emergency services in emergencies.',
     ],
     [
       'Account and responsible use',
@@ -201,7 +201,7 @@ const terms: Record<Locale, Section[]> = {
     ],
     [
       'Finalidad y límites',
-      'FairVital Go ayuda a organizar información personal de alimentación y salud. El contenido y los resultados de IA no son diagnóstico ni tratamiento y no sustituyen la atención profesional. Consulta a profesionales cualificados y, en una urgencia, al servicio local de emergencias.',
+      'FairvitalGo ayuda a organizar información personal de alimentación y salud. El contenido y los resultados de IA no son diagnóstico ni tratamiento y no sustituyen la atención profesional. Consulta a profesionales cualificados y, en una urgencia, al servicio local de emergencias.',
     ],
     [
       'Cuenta y uso responsable',
