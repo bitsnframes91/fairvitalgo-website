@@ -2,7 +2,7 @@ type PlatformStatus = 'released' | 'implemented' | 'verify';
 interface SiteConfig {
   name: string;
   domain: string;
-  appUrl: string;
+  appUrl: null;
   appStoreUrl: string | null;
   googlePlayUrl: string | null;
   supportEmail: string | null;
@@ -17,7 +17,7 @@ interface SiteConfig {
 export const siteConfig: SiteConfig = {
   name: 'FairVital Go',
   domain: 'https://fairvitalgo.de',
-  appUrl: 'https://fairvitalgo.lovable.app',
+  appUrl: null,
   appStoreUrl: 'https://apps.apple.com/ye/app/fairvitalgo/id6822432596',
   googlePlayUrl: 'https://play.google.com/store/apps/details?id=com.fairvital.vivohealth&pcampaignid=web_share',
   supportEmail: 'service@fairvital.com',
